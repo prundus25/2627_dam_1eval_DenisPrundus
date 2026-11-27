@@ -16,9 +16,10 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: compilar jar
-        run: mkdir -p build
-        run: javac -d build Hola.java
-        run: jar cf Hola.jar -C build .
+        run: |
+            mkdir -p build
+            javac -d build Hola.java
+            jar cf Hola.jar -C build .
       - name: subir jar
         uses: actions/upload-artifact@v4
         with:
